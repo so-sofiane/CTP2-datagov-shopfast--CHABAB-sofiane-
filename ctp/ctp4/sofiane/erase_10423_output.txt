@@ -1,0 +1,36 @@
+BEGIN
+NOTICE:  schema "governance" already exists, skipping
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+SELECT 2
+SELECT 9
+DO
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+COMMIT
+  request_id   |      logged_at      |  executed_by   |             target             |  action   | rows_affected |                                         legal_basis                                         
+---------------+---------------------+----------------+--------------------------------+-----------+---------------+---------------------------------------------------------------------------------------------
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | raw.customers                  | IDENTIFY  |             2 | GDPR art. 17
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | governance.erasure_suppression | SUPPRESS  |             1 | GDPR art. 21 + 17
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | raw.marketing_campaign_export  | DELETE    |             1 | GDPR art. 17.1.b + 21.3
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | raw.support_tickets            | ANONYMISE |             2 | GDPR art. 17.1.a
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | raw.payments                   | ANONYMISE |             5 | GDPR art. 5.1.c minimisation
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | raw.payments                   | KEEP      |             9 | GDPR art. 17.3.b - legal obligation: accounting records 10 years (Code de commerce L123-22)
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | raw.orders                     | KEEP      |             9 | GDPR art. 17.3.b - legal obligation: accounting records 10 years (Code de commerce L123-22)
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | raw.order_items                | KEEP      |            15 | GDPR art. 17.3.b - legal obligation: invoice lines 10 years
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | analytics.orders               | ANONYMISE |             9 | GDPR art. 17.1.a
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | analytics.customers            | DELETE    |             2 | GDPR art. 17.1.a
+ DSAR-2026-014 | 2026-12-01 15:58:50 | shopfast_admin | raw.customers                  | DELETE    |             2 | GDPR art. 17.1.a
+(11 rows)
+

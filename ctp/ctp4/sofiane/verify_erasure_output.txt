@@ -1,0 +1,16 @@
+PASS  raw.customers: no account left (by id)                               got=0 expected=0
+PASS  raw.customers: no account left (by email hash, catches other ids)    got=0 expected=0
+PASS  analytics.customers: deleted                                         got=0 expected=0
+PASS  analytics.orders: no link to her ids                                 got=0 expected=0
+PASS  marketing export: deleted (by id)                                    got=0 expected=0
+PASS  marketing export: deleted (by email hash)                            got=0 expected=0
+PASS  support tickets: none linked to her ids                              got=0 expected=0
+PASS  payments: no card fragment left on her orders                        got=0 expected=0
+PASS  KEEP raw.orders (legal 10 y)                                         got=9 expected=9
+PASS  KEEP raw.order_items (legal 10 y)                                    got=15 expected=15
+PASS  KEEP raw.payments (legal 10 y)                                       got=9 expected=9
+PASS  suppression list has 1 entry for the request                         got=1 expected=1
+PASS  Presidio re-scan of her 2 anonymised tickets                         tickets=2 findings=[]
+PASS  erasure_log holds no email/phone/customer id                         rows=11 presidio=[('IDENTIFY GDPR', 'PERSON')]
+
+ERASURE DSAR-2026-014: VERIFIED

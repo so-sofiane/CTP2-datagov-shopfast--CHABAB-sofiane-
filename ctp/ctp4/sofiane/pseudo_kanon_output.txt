@@ -1,0 +1,13 @@
+(SHOPFAST_PSEUDO_KEY not set: using a random 256-bit key for this run)
+Part A - re-identified with a list of 600 emails: plain SHA-256 = 604 of 1185 rows
+Part A - same attack on HMAC = 0; with a guessed key = 0
+         -> HMAC output depends on a 256-bit secret: the attacker cannot rebuild the dictionary.
+         -> Still PSEUDONYMISATION: whoever holds the key (ShopFast) can re-link -> still personal data.
+
+B0 postal_code + birth_year + tier                      k=1: 1079 (91.1%)  k<5: 1185 (100.0%)  min k=1  groups=1132
+B1 department + decade + tier                           k=1:  668 (56.4%)  k<5: 1164 (98.2%)  min k=1  groups=895
+B2 country + decade + tier                              k=1:   20 ( 1.7%)  k<5:  143 (12.1%)  min k=1  groups=138
+B3 after suppressing groups with k<5                    k=1:    0 ( 0.0%)  k<5:    0 ( 0.0%)  min k=5  groups=78
+
+B3 - suppressed 143 of 1185 rows (12.1%); 1042 rows kept, 78 groups, every group has >= 5 people.
+Aggregated export (counts per group, no row-level data) -> kanon_export_k5.csv
