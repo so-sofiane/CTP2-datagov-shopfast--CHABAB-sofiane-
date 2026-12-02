@@ -1,0 +1,8 @@
+kpi,definition_plain_words,formula_from_snapshots,target,owner_who_acts_when_red,value_W43,value_W48,status_RAG,action_if_RED
+Ownership coverage,% of models with a named owner,models_with_owner / models_total,95%,CDO,28.6%,100.0%,GREEN,
+Documentation coverage,% of columns that have a description,columns_documented / columns_total,90%,Data steward (Karim Benali),12.9%,87.1%,AMBER,
+PII protection,% of personal-data columns masked for analysts,pii_columns_masked_for_analysts / pii_columns_total,100%,DPO,0.0%,100.0%,GREEN,
+Quality test pass rate,% of quality tests that pass,quality_tests_passing / quality_tests_total,95%,Head of Data,75.0%,86.4%,AMBER,
+Timeliness,% of gold loads that finished on time,gold_loads_on_time / gold_loads_total,95%,Data engineering lead,60.0%,80.0%,RED,Find the cause of the late W48 gold load and add an alert when a load is not finished on time - Data engineering lead - by 11 Dec 2026
+Access review,% of open access grants reviewed in the last 90 days,access_grants_reviewed_last_90d / open_access_grants,100%,Database administrator,14.3%,75.0%,RED,"Review the open grants not reviewed in the last 90 days, revoke those nobody justifies, and schedule a monthly review - Database administrator - by 9 Dec 2026"
+DSAR on time,% of personal-data requests closed within 30 days,dsar_closed_within_30d / dsar_received,100%,DPO,0.0%,100.0%,GREEN,
